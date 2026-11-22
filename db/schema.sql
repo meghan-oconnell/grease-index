@@ -85,13 +85,13 @@ CREATE TABLE service_posts (
     car_make text NOT NULL,
     car_model text NOT NULL,
     car_year integer NOT NULL CHECK (car_year BETWEEN 1886 AND 2100),
-    quoted_cost integer CHECK (quoted_cost >= 0),
-    cost integer NOT NULL CHECK (cost >= 0),
+    quoted_cost numeric(12,2) CHECK (quoted_cost >= 0),
+    cost numeric(12,2) NOT NULL CHECK (cost >= 0),
     date_serviced date NOT NULL,
     shop_type text CHECK (shop_type in ('independent', 'chain', 'dealer')),
     flagged_count integer NOT NULL DEFAULT 0,
-    status text,
-    source text CHECK (source in ('seeded', 'organic-manual', 'organic-photo')),
+    status text NOT NULL DEFAULT 'published' CHECK (status in ('published', 'flagged', 'blocked')),
+    source text NOT NULL CHECK (source in ('seeded', 'organic-manual', 'organic-photo')),
     created_at date NOT NULL DEFAULT now()
 );
 
