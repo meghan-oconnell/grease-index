@@ -1,0 +1,226 @@
+[
+  {
+    "name": "Oil change – conventional",
+    "description": "Drain the old engine oil, refill with standard (non-synthetic) oil, and install a new oil filter."
+  },
+  {
+    "name": "Oil change – synthetic blend",
+    "description": "Drain the old engine oil, refill with a mix of conventional and synthetic oil, and install a new oil filter."
+  },
+  {
+    "name": "Oil change – full synthetic",
+    "description": "Drain the old engine oil, refill with 100% synthetic oil, and install a new oil filter."
+  },
+  {
+    "name": "Transmission fluid change",
+    "description": "Drain and replace the fluid that cools and lubricates the transmission."
+  },
+  {
+    "name": "Coolant flush",
+    "description": "Flush the old coolant (antifreeze) out of the cooling system and refill it with new coolant."
+  },
+  {
+    "name": "Brake fluid flush",
+    "description": "Replace the old brake fluid in the brake lines with new fluid."
+  },
+  {
+    "name": "Brake pad replacement – front (both wheels)",
+    "description": "Replace the brake pads on both front wheels. Rotors are not replaced."
+  },
+  {
+    "name": "Brake pad replacement – rear (both wheels)",
+    "description": "Replace the brake pads on both rear wheels. Rotors are not replaced."
+  },
+  {
+    "name": "Brake pad replacement – front and rear (all 4 wheels)",
+    "description": "Replace the brake pads on all 4 wheels. Rotors are not replaced."
+  },
+  {
+    "name": "Brake pad and rotor replacement – front (both wheels)",
+    "description": "Replace the brake pads and rotors (the metal discs the pads squeeze) on both front wheels."
+  },
+  {
+    "name": "Brake pad and rotor replacement – rear (both wheels)",
+    "description": "Replace the brake pads and rotors (the metal discs the pads squeeze) on both rear wheels."
+  },
+  {
+    "name": "Brake pad and rotor replacement – front and rear (all 4 wheels)",
+    "description": "Replace the brake pads and rotors (the metal discs the pads squeeze) on all 4 wheels."
+  },
+  {
+    "name": "Tire rotation",
+    "description": "Move the tires to different positions on the car so they wear evenly."
+  },
+  {
+    "name": "Tire rotation and balance",
+    "description": "Rotate the tires and balance them with small weights so they spin smoothly without vibrating."
+  },
+  {
+    "name": "Wheel alignment – front only",
+    "description": "Adjust the angles of the 2 front wheels so the car drives straight and the tires wear evenly."
+  },
+  {
+    "name": "Wheel alignment – all 4 wheels",
+    "description": "Adjust the angles of all 4 wheels so the car drives straight and the tires wear evenly."
+  },
+  {
+    "name": "Tire replacement – 1 tire",
+    "description": "Install 1 new tire, mounted and balanced. Include the cost of the tire itself."
+  },
+  {
+    "name": "Tire replacement – 2 tires",
+    "description": "Install 2 new tires, mounted and balanced. Include the cost of the tires themselves."
+  },
+  {
+    "name": "Tire replacement – 4 tires",
+    "description": "Install 4 new tires, mounted and balanced. Include the cost of the tires themselves."
+  },
+  {
+    "name": "Flat tire repair",
+    "description": "Patch or plug a punctured tire so it can be used again."
+  },
+  {
+    "name": "Strut/shock replacement – front pair",
+    "description": "Replace the struts or shock absorbers on both front wheels. These parts absorb bumps and keep the car steady."
+  },
+  {
+    "name": "Strut/shock replacement – rear pair",
+    "description": "Replace the struts or shock absorbers on both rear wheels. These parts absorb bumps and keep the car steady."
+  },
+  {
+    "name": "Strut/shock replacement – all 4",
+    "description": "Replace the struts or shock absorbers on all 4 wheels. These parts absorb bumps and keep the car steady."
+  },
+  {
+    "name": "Wheel bearing replacement – front, 1 side",
+    "description": "Replace the bearing (or hub assembly) that lets 1 front wheel spin smoothly. A bad bearing often hums or grinds."
+  },
+  {
+    "name": "Wheel bearing replacement – front, both sides",
+    "description": "Replace the bearings (or hub assemblies) that let both front wheels spin smoothly. A bad bearing often hums or grinds."
+  },
+  {
+    "name": "Wheel bearing replacement – rear, 1 side",
+    "description": "Replace the bearing (or hub assembly) that lets 1 rear wheel spin smoothly. A bad bearing often hums or grinds."
+  },
+  {
+    "name": "Wheel bearing replacement – rear, both sides",
+    "description": "Replace the bearings (or hub assemblies) that let both rear wheels spin smoothly. A bad bearing often hums or grinds."
+  },
+  {
+    "name": "CV axle replacement – front, 1 side",
+    "description": "Replace the axle that sends power to 1 front wheel. A bad axle often clicks when turning."
+  },
+  {
+    "name": "CV axle replacement – front, both sides",
+    "description": "Replace the axles that send power to both front wheels. A bad axle often clicks when turning."
+  },
+  {
+    "name": "CV axle replacement – rear, 1 side",
+    "description": "Replace the axle that sends power to 1 rear wheel. Only on all-wheel-drive and some rear-wheel-drive cars."
+  },
+  {
+    "name": "CV axle replacement – rear, both sides",
+    "description": "Replace the axles that send power to both rear wheels. Only on all-wheel-drive and some rear-wheel-drive cars."
+  },
+  {
+    "name": "Outer tie rod end replacement – 1 side",
+    "description": "Replace the steering joint closest to 1 front wheel. An alignment is usually needed after; post it separately."
+  },
+  {
+    "name": "Outer tie rod end replacement – both sides",
+    "description": "Replace the steering joints closest to both front wheels. An alignment is usually needed after; post it separately."
+  },
+  {
+    "name": "Inner tie rod replacement – 1 side",
+    "description": "Replace the steering link that connects to the steering rack on 1 side. An alignment is usually needed after; post it separately."
+  },
+  {
+    "name": "Inner tie rod replacement – both sides",
+    "description": "Replace the steering links that connect to the steering rack on both sides. An alignment is usually needed after; post it separately."
+  },
+  {
+    "name": "Battery replacement",
+    "description": "Replace the 12-volt car battery."
+  },
+  {
+    "name": "Alternator replacement",
+    "description": "Replace the alternator, which charges the battery while the engine runs."
+  },
+  {
+    "name": "Starter replacement",
+    "description": "Replace the starter motor, which turns the engine over when you start the car."
+  },
+  {
+    "name": "Headlight bulb replacement – 1 side",
+    "description": "Replace the headlight bulb on 1 side of the car."
+  },
+  {
+    "name": "Headlight bulb replacement – both sides",
+    "description": "Replace the headlight bulbs on both sides of the car."
+  },
+  {
+    "name": "Spark plug replacement",
+    "description": "Replace the spark plugs that ignite the fuel in the engine."
+  },
+  {
+    "name": "Serpentine belt replacement",
+    "description": "Replace the long rubber belt that drives the alternator, A/C, and other engine parts."
+  },
+  {
+    "name": "Timing belt replacement",
+    "description": "Replace the belt that keeps the engine's internal parts in sync. Only on engines with a timing belt, not a timing chain."
+  },
+  {
+    "name": "Timing belt and water pump replacement",
+    "description": "Replace the timing belt and water pump in the same job. They're often done together because they sit in the same spot."
+  },
+  {
+    "name": "Water pump replacement",
+    "description": "Replace the pump that moves coolant through the engine."
+  },
+  {
+    "name": "Radiator replacement",
+    "description": "Replace the radiator, which cools the engine coolant."
+  },
+  {
+    "name": "Valve cover gasket replacement",
+    "description": "Replace the seal on top of the engine. A worn gasket is a common cause of oil leaks."
+  },
+  {
+    "name": "Engine air filter replacement",
+    "description": "Replace the filter that cleans the air going into the engine."
+  },
+  {
+    "name": "Cabin air filter replacement",
+    "description": "Replace the filter that cleans the air coming through the car's vents."
+  },
+  {
+    "name": "Wiper blade replacement – front pair",
+    "description": "Replace both front windshield wiper blades."
+  },
+  {
+    "name": "Wiper blade replacement – rear",
+    "description": "Replace the rear window wiper blade."
+  },
+  {
+    "name": "Wiper blade replacement – front and rear",
+    "description": "Replace both front wiper blades and the rear wiper blade."
+  },
+  {
+    "name": "Check engine light diagnosis",
+    "description": "A shop reads the error codes and tests the car to find out why the check engine light is on. Repairs are separate."
+  },
+  {
+    "name": "A/C recharge (refrigerant refill)",
+    "description": "Remove and refill the refrigerant that makes the A/C blow cold. Leak repairs are separate."
+  },
+  {
+    "name": "Catalytic converter replacement",
+    "description": "Replace the exhaust part that cleans harmful gases before they leave the tailpipe."
+  },
+  {
+    "name": "Smog check / emissions test",
+    "description": "Test of the car's exhaust emissions, required for registration in some states."
+  }
+]
