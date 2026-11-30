@@ -46,3 +46,11 @@ export async function createServicePost({
   ]);
   return service_post;
 }
+
+export async function getServicePosts() {}
+
+export async function getServicePostsById(id) {}
+
+export async function updateServicePostsById(id) {}
+
+export async function deleteServicePostById(id) {}
