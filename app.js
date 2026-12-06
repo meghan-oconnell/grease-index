@@ -4,10 +4,12 @@ const app = express();
 
 import getUserFromToken from "./middleware/getUserFromToken.js";
 import usersRouter from "./api/users.js";
+import servicePostsRouter from "./api/service_posts.js";
 
 app.use(express.json());
 app.use(getUserFromToken);
 
+app.use("/service-posts", servicePostsRouter);
 app.use("/users", usersRouter);
 
 app.use((err, req, res, next) => {

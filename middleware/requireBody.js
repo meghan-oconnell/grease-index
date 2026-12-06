@@ -10,7 +10,7 @@ export default function requireBody(fields) {
       return res
         .status(400)
         .send(`Required fields are missing: ${missingFields.join(", ")}`);
-    }
+    } // these errors are not coming through
 
     next();
   };

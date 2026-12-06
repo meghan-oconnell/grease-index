@@ -95,4 +95,3 @@ CREATE TABLE service_posts (
     created_at date NOT NULL DEFAULT now()
 );
 
-

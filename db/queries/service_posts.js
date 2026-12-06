@@ -17,7 +17,9 @@ export async function createServicePost({
   shop_type,
   source,
 }) {
-  const clean_quoted_cost = quoted_cost || null;
+  if (quoted_cost !== 0) {
+    const clean_quoted_cost = quoted_cost || null;
+  }
   const clean_shop_type = shop_type || null;
 
   const sql = `
@@ -47,10 +49,64 @@ export async function createServicePost({
   return service_post;
 }
 
-export async function getServicePosts() {}
+export async function getServicePosts() {
+  const sql = `
+    SELECT *
+    FROM service_posts
+  `;
 
-export async function getServicePostsById(id) {}
+  const { rows: service_posts } = await db.query(sql);
+  return service_posts;
+}
 
-export async function updateServicePostsById(id) {}
+export async function getFlagged() {
+  const sql = `
+    SELECT * 
+    FROM service_posts 
+    WHERE flagged_count > 0
+  `;
 
-export async function deleteServicePostById(id) {}
+  const { rows: service_posts } = await db.query(sql);
+  return service_posts;
+}
+
+export async function getServicePostById(id) {
+  const sql = `
+    SELECT *
+    FROM service_posts
+    WHERE id = $1
+  `;
+
+  const {
+    rows: [service_post],
+  } = await db.query(sql, [id]);
+  return service_post;
+}
+
+export async function updateServicePostById(id, column, new_value) {
+  const sql = `
+    UPDATE service_posts
+    SET "${column}" = $2
+    WHERE id = $1
+    RETURNING *
+  `;
+
+  const {
+    rows: [service_post],
+  } = await db.query(sql, [id, new_value]);
+  return service_post;
+  // maybe add an updated_at field and add that to this function too.
+}
+
+export async function deleteServicePostById(id) {
+  const sql = `
+    DELETE FROM service_posts
+    WHERE id = $1
+    RETURNING *
+  `;
+
+  const {
+    rows: [service_post],
+  } = await db.query(sql, [id]);
+  return service_post;
+}

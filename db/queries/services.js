@@ -18,3 +18,14 @@ export async function createService({ name, description }) {
   } = await db.query(sql, [name, clean_description]);
   return service;
 }
+
+// for search
+export async function getServices() {
+  const sql = `
+    SELECT * 
+    FROM services
+  `;
+
+  const { rows: services } = await db.query(sql);
+  return services;
+}
