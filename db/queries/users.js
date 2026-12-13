@@ -13,9 +13,11 @@ export async function createUser({ username, password }) {
     RETURNING *
   `;
 
+  const hashedPassword = await bcrypt.hash(password, 10);
+
   const {
     rows: [user],
-  } = await db.query(sql, [username, password]);
+  } = await db.query(sql, [username, hashedPassword]);
   return user;
 }
 
@@ -36,7 +38,7 @@ export async function getUserByUnAndPw(username, password) {
 
   const isValid = await bcrypt.compare(password, user.password);
 
-  if (isValid) {
+  if (!isValid) {
     return null;
   }
 
@@ -54,4 +56,21 @@ export async function getUserById(id) {
     rows: [user],
   } = await db.query(sql, [id]);
   return user;
+}
+
+export async function updateLoginInfo(id) {
+  const sql = `
+    UPDATE users
+    SET 
+      login_count = login_count + 1, 
+      last_login = NOW()
+    WHERE id = $1
+    RETURNING id, login_count, last_login
+  `;
+
+  const {
+    rows: [userLoginInfo],
+  } = await db.query(sql, [id]);
+
+  return userLoginInfo;
 }
