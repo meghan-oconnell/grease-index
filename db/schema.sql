@@ -64,9 +64,9 @@ CREATE TABLE users (
     password text NOT NULL,
     role text NOT NULL DEFAULT 'contributor'
         CONSTRAINT users_role_check CHECK (role IN ('contributor', 'moderator', 'admin')),
-    create_at timestamp NOT NULL DEFAULT now(),
+    created_at timestamptz NOT NULL DEFAULT now(),
     login_count integer NOT NULL DEFAULT 0,
-    last_login timestamp
+    last_login timestamptz
 );
 
 CREATE UNIQUE INDEX user_username_lower ON users (LOWER(username));
@@ -93,6 +93,6 @@ CREATE TABLE service_posts (
     flagged_count integer NOT NULL DEFAULT 0,
     status text NOT NULL DEFAULT 'published' CHECK (status in ('published', 'flagged', 'blocked')),
     source text NOT NULL CHECK (source in ('seeded', 'organic-manual', 'organic-photo')),
-    created_at date NOT NULL DEFAULT now()
+    date_created date NOT NULL DEFAULT now()
 );
 
