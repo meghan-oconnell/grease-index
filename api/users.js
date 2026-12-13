@@ -3,7 +3,11 @@ import express from "express";
 const router = express.Router();
 
 import requireBody from "../middleware/requireBody.js";
-import { createUser, getUserByUnAndPw } from "../db/queries/users.js";
+import {
+  createUser,
+  getUserByUnAndPw,
+  updateLoginInfo,
+} from "../db/queries/users.js";
 import { createToken } from "../utils/jwt.js";
 
 router
@@ -13,6 +17,8 @@ router
     try {
       const user = await createUser({ username, password });
       const token = createToken({ id: user.id });
+
+      await updateLoginInfo(user.id);
 
       res.status(201).send({ token });
     } catch (error) {
@@ -32,6 +38,9 @@ router
       }
 
       const token = createToken({ id: user.id });
+
+      await updateLoginInfo(user.id);
+
       res.send({ token });
     } catch (error) {
       next(error);
