@@ -5,7 +5,9 @@ const app = express();
 import getUserFromToken from "./middleware/getUserFromToken.js";
 import usersRouter from "./api/users.js";
 import servicePostsRouter from "./api/service_posts.js";
+import cors from "cors";
 
+app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 app.use(getUserFromToken);
 
