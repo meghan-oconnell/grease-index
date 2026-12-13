@@ -2,6 +2,7 @@
 DROP TABLE IF EXISTS service_posts;
 DROP TABLE IF EXISTS services;
 DROP TABLE IF EXISTS users;
+DROP TYPE IF EXISTS us_state;
 
 CREATE TYPE us_state AS ENUM (
     'AL',
