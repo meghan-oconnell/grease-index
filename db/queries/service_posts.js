@@ -17,9 +17,7 @@ export async function createServicePost({
   shop_type,
   source,
 }) {
-  if (quoted_cost !== 0) {
-    const clean_quoted_cost = quoted_cost || null;
-  }
+  const clean_quoted_cost = quoted_cost ?? null;
   const clean_shop_type = shop_type || null;
 
   const sql = `
