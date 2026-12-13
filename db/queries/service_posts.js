@@ -51,8 +51,10 @@ export async function createServicePost({
 
 export async function getServicePosts() {
   const sql = `
-    SELECT *
+    SELECT service_posts.*, services.name AS service_name
     FROM service_posts
+    JOIN services
+      ON service_posts.service_id = services.id
   `;
 
   const { rows: service_posts } = await db.query(sql);
