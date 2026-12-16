@@ -61,7 +61,6 @@ router
   ); // why does post need next and get does not?
 
 router.route("/flagged").get(requireUser, async (req, res, next) => {
-  console.log("... in flagged, req.user: ", req.user);
   if (req.user.role !== "admin" && req.user.role !== "moderator") {
     return res.status(403).send("You cannot see flagged posts."); // Is this error code telling too much?
   }

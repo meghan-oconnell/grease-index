@@ -9,7 +9,6 @@ import requireBody from "../middleware/requireBody.js";
 
 router.route("/").get(async (req, res, next) => {
   try {
-    console.log("...hit /services");
     const services = await getServices();
     res.send(services);
   } catch (error) {

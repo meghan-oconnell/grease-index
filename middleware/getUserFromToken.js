@@ -8,10 +8,7 @@ export default async function getUserFromToken(req, res, next) {
     return next();
   }
 
-  console.log({ authorization });
-
   const token = authorization.split(" ")[1];
-  console.log({ token });
 
   try {
     const { id } = verifyToken(token);
