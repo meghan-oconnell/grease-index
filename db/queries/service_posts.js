@@ -47,15 +47,41 @@ export async function createServicePost({
   return service_post;
 }
 
-export async function getServicePosts() {
+export async function getServicePosts({
+  user_id,
+  service_id,
+  state,
+  zip_code,
+} = {}) {
+  const conditions = [];
+  const params = [];
+
+  function addSearchCondition(column, value) {
+    if (value) {
+      params.push(value);
+      conditions.push(`${column} = $${params.length}`);
+    }
+  }
+
+  addSearchCondition("service_posts.user_id", user_id);
+  addSearchCondition("service_posts.service_id", service_id);
+  addSearchCondition("service_posts.state", state);
+  addSearchCondition("service_posts.zip_code", zip_code);
+
+  const whereClause =
+    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
   const sql = `
     SELECT service_posts.*, services.name AS service_name
     FROM service_posts
     JOIN services
       ON service_posts.service_id = services.id
+      ${whereClause}
+    ORDER BY service_posts.date_serviced DESC
+    LIMIT 200
   `;
 
-  const { rows: service_posts } = await db.query(sql);
+  const { rows: service_posts } = await db.query(sql, params);
   return service_posts;
 }
 
