@@ -8,7 +8,9 @@ import servicesRouter from "./api/services.js";
 import usersRouter from "./api/users.js";
 import cors from "cors";
 
-app.use(cors({ origin: "http://localhost:5173" }));
+const clientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+
+app.use(cors({ origin: clientOrigin }));
 app.use(express.json());
 app.use(getUserFromToken);
 
