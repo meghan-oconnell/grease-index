@@ -14,12 +14,31 @@ import {
 import requireBody from "../middleware/requireBody.js";
 import requireUser from "../middleware/requireUser.js";
 
+const EDITABLE_COLUMNS = [
+  "service_id",
+  "state",
+  "zip_code",
+  "car_make",
+  "car_model",
+  "car_year",
+  "quoted_cost",
+  "cost",
+  "date_serviced",
+  "shop_type",
+];
+
 router
   .route("/")
   .get(async (req, res, next) => {
     try {
-      const service_posts = await getServicePosts();
-      res.send(service_posts); // why do some have status codes and some don't
+      const { user_id, service_id, state, zip_code } = req.query;
+      const service_posts = await getServicePosts({
+        user_id,
+        service_id,
+        state,
+        zip_code,
+      });
+      res.send(service_posts);
     } catch (error) {
       next(error);
     }
@@ -35,10 +54,10 @@ router
       "car_year",
       "cost",
       "date_serviced",
-      "source",
     ]),
     async (req, res, next) => {
       try {
+        console.log("... in backend post ServicePost... ", req.body);
         const service_post = await createServicePost({
           service_id: req.body.service_id,
           user_id: req.user.id,
@@ -51,7 +70,7 @@ router
           cost: req.body.cost,
           date_serviced: req.body.date_serviced,
           shop_type: req.body.shop_type,
-          source: req.body.source,
+          source: "organic-manual",
         });
         res.send(service_post);
       } catch (error) {
@@ -101,7 +120,10 @@ router
         return res.status(403).send("You can't edit this post.");
       }
 
-      // need a column check
+      if (!EDITABLE_COLUMNS.includes(req.body.column)) {
+        return res.status(400).send("That field can't be updated.");
+      }
+
       try {
         const service_post = await updateServicePostById(
           req.service_post.id,
@@ -110,7 +132,6 @@ router
         );
 
         if (!service_post) {
-          // do I need this if I am using try/catch?
           return res.status(404).send("Could not update post.");
         }
         return res.send(service_post);
